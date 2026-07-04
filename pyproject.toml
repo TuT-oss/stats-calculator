@@ -4,8 +4,8 @@ build-backend = "setuptools.backends._legacy:_Backend"
 
 [project]
 name = "stats-calculator"
-version = "2.0.0"
-description = "统计量计算工具 - 处理成百上千个数据，计算 8 种统计量"
+version = "2.1.0"
+description = "统计量计算 + CACP 制程能力分析工具"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
