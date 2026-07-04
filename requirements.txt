@@ -1,0 +1,4 @@
+# StatsCalculator 依赖
+# 核心功能仅依赖标准库，无需额外安装
+# 打包工具（开发用）：
+# pyinstaller>=6.0

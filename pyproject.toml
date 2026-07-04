@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "stats-calculator"
+version = "2.0.0"
+description = "统计量计算工具 - 处理成百上千个数据，计算 8 种统计量"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "StatsCalculator Team" }
+]
+requires-python = ">=3.8"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+stats-calculator = "stats_calculator.__main__:launch"
