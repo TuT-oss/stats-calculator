@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -20,3 +20,6 @@ Thumbs.db
 # Build output
 *.exe
 *.zip
+
+# Test files
+test_*.xlsx

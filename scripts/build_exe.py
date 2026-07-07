@@ -1,39 +1,38 @@
-"""构建脚本：将 StatsCalculator 打包为单文件 exe。"""
-
-import subprocess
-import sys
+﻿"""
+构建 R&D Data Analyzer 可执行文件。
+用法：python scripts/build_exe.py
+"""
 import os
+import sys
+import shutil
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
-SRC_DIR = os.path.join(PROJECT_DIR, "src")
-DIST_DIR = os.path.join(PROJECT_DIR, "dist")
+# 项目根目录
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "src")
+DIST = os.path.join(ROOT, "dist")
 
-sys.path.insert(0, SRC_DIR)
-from stats_calculator import __version__
+# 确保 src 在 sys.path
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
 
-EXE_NAME = "StatsCalculator"
+# 清理旧构建
+for d in ["build", "dist"]:
+    p = os.path.join(ROOT, d)
+    if os.path.exists(p):
+        shutil.rmtree(p, ignore_errors=True)
 
-cmd = [
-    sys.executable, "-m", "PyInstaller",
+# 使用 PyInstaller 打包
+import PyInstaller.__main__
+
+PyInstaller.__main__.run([
+    "run.py",
+    "--name=R&D-Data-Analyzer",
     "--onefile",
     "--windowed",
-    "--name", EXE_NAME,
-    "--distpath", DIST_DIR,
-    "--specpath", PROJECT_DIR,
-    "--hidden-import", "tkinter",
-    "--hidden-import", "tkinter.filedialog",
-    "--hidden-import", "tkinter.scrolledtext",
-    "--hidden-import", "tkinter.messagebox",
-    "-p", SRC_DIR,
-    os.path.join(PROJECT_DIR, "run.py"),
-]
-
-print("Building %s v%s..." % (EXE_NAME, __version__))
-print()
-
-subprocess.check_call(cmd)
-
-out = os.path.join(DIST_DIR, "%s.exe" % EXE_NAME)
-print("\nBuild complete!")
-print("Output:", out)
+    "--icon=NONE",
+    "--add-data=%s:stats_calculator" % SRC,
+    "--distpath=%s" % DIST,
+    "--workpath=%s/build" % ROOT,
+    "--clean",
+    "--noconfirm",
+])

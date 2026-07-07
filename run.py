@@ -1,4 +1,4 @@
-"""PyInstaller 入口脚本 - 确保在打包环境中正确运行"""
+﻿"""R&D Data Analyzer — PyInstaller 入口脚本"""
 
 import sys
 import os

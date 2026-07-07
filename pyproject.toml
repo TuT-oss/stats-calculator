@@ -1,20 +1,24 @@
-[build-system]
+﻿[build-system]
 requires = ["setuptools>=75"]
 build-backend = "setuptools.backends._legacy:_Backend"
 
 [project]
-name = "stats-calculator"
-version = "2.1.0"
-description = "统计量计算 + CACP 制程能力分析工具"
+name = "rd-data-analyzer"
+version = "3.0.0"
+description = "面向材料研发与质量工程师的 Excel 实验数据分析工具"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
-    { name = "StatsCalculator Team" }
+    { name = "R&D Data Analyzer Team" }
 ]
 requires-python = ">=3.8"
+dependencies = [
+    "openpyxl>=3.0",
+    "matplotlib>=3.5",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [project.scripts]
-stats-calculator = "stats_calculator.__main__:launch"
+rd-data-analyzer = "stats_calculator.__main__:launch"

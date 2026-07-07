@@ -1,4 +1,7 @@
-# StatsCalculator 依赖
-# 核心功能仅依赖标准库，无需额外安装
+﻿# R&D Data Analyzer 依赖
+# 核心运行依赖：
+openpyxl>=3.0
+matplotlib>=3.5
+
 # 打包工具（开发用）：
 # pyinstaller>=6.0
